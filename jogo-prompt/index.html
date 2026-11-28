@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desafio do Prompt — Colégio Elpídio de Almeida</title>
+  <meta name="description" content="Escreva um prompt sobre a história do Colégio Estadual Doutor Elpídio de Almeida e receba uma nota de 0 a 10 com feedback.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Desafio do Prompt — Colégio Elpídio de Almeida">
+  <meta property="og:description" content="Você sabe pedir à IA do jeito certo? Escreva um prompt e descubra sua nota. Feito na Paraíba.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23c8102e'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'>P</text></svg>">
+  <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+  <header class="hero">
+  <svg class="bandeira" viewBox="0 0 100 70" role="img" aria-label="Bandeira da Paraíba">
+    <rect width="100" height="70" fill="#c8102e"/>
+    <rect width="33.3" height="70" fill="#111"/>
+    <text x="66.7" y="39.7" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" letter-spacing="1" fill="#fff">NEGO</text>
+  </svg>
+  <div class="w">
+      <span class="tag">DESAFIO · PARAÍBA</span>
+      <h1>Você sabe pedir à <span>IA</span> do jeito certo?</h1>
+      <p>Escreva um prompt sobre a história do Colégio Estadual Doutor Elpídio de Almeida (Estadual da Prata) e receba uma nota de 0 a 10, com o que acertou e o que faltou.</p>
+      <a class="btn" href="#jogo">Começar o desafio</a>
+      <ul class="stats">
+        <li><b>5</b> temas</li><li><b>9</b> critérios</li><li><b>0–10</b> de nota</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="w" id="jogo">
+    <ol class="passos"><li class="on">1 · Tema</li><li>2 · Prompt</li><li>3 · Resultado</li></ol>
+
+    <section>
+      <h2>Escolha um tema</h2>
+      <div id="temas" class="chips"></div>
+    </section>
+
+    <section id="desafio" hidden>
+      <h2>Escreva seu prompt</h2>
+      <p>Tema: <b id="tema-escolhido"></b></p>
+      <details>
+        <summary>Preciso de pistas</summary>
+        <ul>
+          <li>O que a IA deve fazer? (objetivo)</li>
+          <li>Que papel ela deve assumir?</li>
+          <li>Qual é a situação? (trabalho, aula, apresentação)</li>
+          <li>Quem vai ler a resposta?</li>
+          <li>Qual formato você quer? (lista, texto, linha do tempo)</li>
+          <li>Existe limite de tamanho ou tom?</li>
+          <li>Você quer fontes e pediu para a IA não inventar?</li>
+        </ul>
+      </details>
+      <label for="prompt" class="sr">Seu prompt</label>
+      <textarea id="prompt" rows="7" placeholder="Digite seu prompt aqui..."></textarea>
+      <div class="linha">
+        <button class="btn" id="enviar">Avaliar meu prompt</button>
+        <small id="contador">0 palavras</small>
+      </div>
+    </section>
+
+    <section id="resultado" aria-live="polite" hidden></section>
+
+    <section class="importancia">
+      <h2>Por que um bom prompt importa</h2>
+      <p>A IA responde ao que você escreve. Quanto melhores as informações do seu prompt, melhor o resultado.</p>
+      <div class="cards">
+        <article><h3>Respostas mais precisas</h3><p>Com objetivo, contexto e público claros, a IA erra menos o alvo.</p></article>
+        <article><h3>Menos tempo perdido</h3><p>Um prompt completo evita idas e vindas para corrigir respostas genéricas.</p></article>
+        <article><h3>Mais confiança</h3><p>Pedir fontes e definir limites ajuda a conferir o que a IA diz, principalmente em temas de história.</p></article>
+        <article><h3>Habilidade valiosa</h3><p>Saber conversar com a IA é útil nos estudos e no trabalho.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Desenvolvido por <b>Lucas Rocha</b><br>Estudante de Análise e Desenvolvimento de Sistemas<br>Uninassau, Campina Grande-PB</p>
+    <nav>
+      <a href="https://github.com/lucaspy2215" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/lucas-rocha-de-farias-88b837364" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <small>O jogo avalia a qualidade do prompt, não os fatos. Confirme sempre as informações da IA com a escola.</small>
+  </footer>
+  <script src="game.js?v=9"></script>
+</body>
+</html>
