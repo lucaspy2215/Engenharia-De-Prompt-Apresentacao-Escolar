@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Guia prático de engenharia de prompt, montador interativo, dicas para programação e avaliador de prompts."
+    />
+    <title>Prompt bom, resposta boa — Guia da Paraíba</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="w nav-wrap">
+        <a class="brand" href="#">PROMPT<strong>PB</strong></a>
+        <nav aria-label="Navegação principal">
+          <a href="#contexto">Contexto</a>
+          <a href="#dicas">8 Dicas</a>
+          <a href="#montador">Montador</a>
+          <a href="#devs">Programação</a>
+          <a href="#avaliador">Avaliador</a>
+          <a href="#curadoria">Curadoria</a>
+        </nav>
+      </div>
+    </header>
+
+    <header class="hero">
+      <div class="w">
+        <div>
+          <span class="tag">GUIA · PARAÍBA</span>
+          <h1>Prompt bom, <span>resposta boa</span>.</h1>
+          <p>
+            A IA é como um cabra bom de serviço: só acerta o que você pediu se
+            você explicar direitinho. Aprenda a dar as informações certas, monte
+            prompts na hora e teste no avaliador interativo.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#dicas">Ver as 8 dicas</a>
+            <a class="btn ghost" href="#avaliador">Testar no avaliador</a>
+          </div>
+        </div>
+        <svg
+          viewBox="0 0 320 260"
+          role="img"
+          aria-label="Balão de conversa com um prompt"
+        >
+          <rect x="10" y="20" width="300" height="150" fill="#fff" />
+          <rect x="10" y="20" width="300" height="12" fill="#c8102e" />
+          <rect x="30" y="52" width="180" height="12" fill="#111" />
+          <rect x="30" y="76" width="240" height="12" fill="#bbb" />
+          <rect x="30" y="100" width="210" height="12" fill="#bbb" />
+          <rect x="30" y="124" width="120" height="12" fill="#c8102e" />
+          <path d="M60 170v50l50-50z" fill="#fff" />
+          <circle cx="250" cy="215" r="30" fill="#c8102e" />
+          <text
+            x="250"
+            y="226"
+            font-size="32"
+            font-weight="900"
+            text-anchor="middle"
+            fill="#fff"
+          >
+            IA
+          </text>
+        </svg>
+      </div>
+    </header>
+
+    <section id="contexto">
+      <div class="w">
+        <h2>Por que o contexto importa?</h2>
+        <p class="lead">
+          A IA não lê pensamento. Ela responde com base no que você escreve.
+          Quanto mais claro for o objetivo, o contexto, o público e o formato,
+          menos "chute" e mais resultado útil.
+        </p>
+        <div class="cmp">
+          <div class="bad">
+            <h3>❌ Prompt fraco</h3>
+            <code>Faz um texto sobre turismo.</code>
+            <p>Resultado: genérico, longo e sem foco.</p>
+          </div>
+          <div class="good">
+            <h3>✅ Prompt forte</h3>
+            <code id="prompt-forte-exemplo"
+              >Você é redator de turismo. Escreva um post de Instagram de até 80
+              palavras sobre o São João de Campina Grande para jovens de 18 a 25
+              anos, tom animado, com 3 hashtags.</code
+            >
+            <p>Resultado: direto, no tom certo e pronto para usar.</p>
+            <button
+              class="btn sm copy-btn"
+              type="button"
+              data-copy-target="prompt-forte-exemplo"
+            >
+              Copiar exemplo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="dicas">
+      <div class="w">
+        <h2>8 dicas para escrever melhores prompts</h2>
+        <p class="lead">
+          Filtre por categoria, leia o exemplo e copie para testar na sua IA
+          favorita.
+        </p>
+        <div
+          class="chips"
+          id="filtros-dicas"
+          role="group"
+          aria-label="Filtrar dicas"
+        >
+          <button class="chip on" type="button" data-filtro="todas">
+            Todas (8)
+          </button>
+          <button class="chip" type="button" data-filtro="clareza">
+            Clareza &amp; Escopo
+          </button>
+          <button class="chip" type="button" data-filtro="contexto">
+            Contexto &amp; Público
+          </button>
+          <button class="chip" type="button" data-filtro="formato">
+            Formato &amp; Refino
+          </button>
+        </div>
+        <div class="grid" id="tips"></div>
+      </div>
+    </section>
+
+    <section id="montador">
+      <div class="w">
+        <h2>Montador guiado de prompt</h2>
+        <p class="lead">
+          Preencha apenas os campos que fizerem sentido para o seu pedido. O
+          prompt estruturado é montado em tempo real.
+        </p>
+        <div class="builder">
+          <div class="builder-form">
+            <label>
+              Papel (quem a IA deve ser)
+              <input
+                id="b-papel"
+                type="text"
+                placeholder="Ex.: Engenheiro de software sênior / Professor de história"
+              />
+            </label>
+            <label>
+              Objetivo (verbo de ação + tarefa)
+              <input
+                id="b-objetivo"
+                type="text"
+                placeholder="Ex.: Explique o erro e proponha uma correção segura"
+              />
+            </label>
+            <label>
+              Contexto (cenário, stack, o que já tentou)
+              <input
+                id="b-contexto"
+                type="text"
+                placeholder="Ex.: Projeto web com HTML, CSS e JavaScript puro"
+              />
+            </label>
+            <label>
+              Público-alvo (quem vai ler)
+              <input
+                id="b-publico"
+                type="text"
+                placeholder="Ex.: Estudante iniciante em programação"
+              />
+            </label>
+            <label>
+              Formato de saída
+              <input
+                id="b-formato"
+                type="text"
+                placeholder="Ex.: Lista numerada + bloco de código comentado"
+              />
+            </label>
+            <label>
+              Limites e restrições
+              <input
+                id="b-limites"
+                type="text"
+                placeholder="Ex.: Máximo de 150 palavras, sem bibliotecas externas"
+              />
+            </label>
+          </div>
+          <div class="builder-preview">
+            <div class="preview-head">
+              <strong>Prévia do prompt gerado</strong>
+              <button class="btn sm" id="btn-copiar-montador" type="button">
+                Copiar prompt
+              </button>
+            </div>
+            <pre><code id="montador-saida"></code></pre>
+            <p class="hint" id="feedback-copia" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="devs">
+      <div class="w">
+        <h2>Prompts essenciais para programação</h2>
+        <p class="lead">
+          Modelos diretos para evitar respostas genéricas ao depurar código,
+          revisar alterações ou documentar projetos.
+        </p>
+        <div class="grid" id="dev-prompts"></div>
+      </div>
+    </section>
+
+    <section id="avaliador">
+      <div class="w">
+        <h2>Avaliador interativo de prompt</h2>
+        <p class="lead">
+          Escolha um cenário, escreva seu prompt como se fosse mandar para uma
+          IA e veja sua nota de 0 a 10 com diagnóstico imediato.
+        </p>
+
+        <div class="arena-box">
+          <div class="arena-head">
+            <span class="arena-label">1. Selecione o cenário</span>
+            <div class="chips" id="temas"></div>
+          </div>
+
+          <div class="arena-toolbar">
+            <button class="tool-btn" type="button" id="btn-sortear">
+              Sortear cenário
+            </button>
+            <button class="tool-btn" type="button" id="btn-exemplo-fraco">
+              Carregar exemplo fraco
+            </button>
+            <a class="tool-btn game-link" href="./jogo-prompt/index.html"
+              >Modo jogo completo ↗</a
+            >
+          </div>
+
+          <div class="desafio" id="desafio" hidden>
+            <p class="lead">
+              Cenário selecionado: <strong id="tema-escolhido"></strong>
+            </p>
+
+            <details>
+              <summary>
+                Ver pistas do que uma boa resposta costuma incluir
+              </summary>
+              <ul>
+                <li>
+                  <strong>Objetivo claro:</strong> comece com verbo de ação
+                  (ex.: <em>explique, crie, resuma, revise, compare</em>).
+                </li>
+                <li>
+                  <strong>Papel + Contexto:</strong> diga quem a IA deve assumir
+                  e qual é a situação real.
+                </li>
+                <li>
+                  <strong>Público + Formato + Limites:</strong> informe para
+                  quem é, como quer a saída (tabela, tópicos, código) e
+                  restrições (tamanho, tom, não inventar dados).
+                </li>
+              </ul>
+            </details>
+
+            <label for="prompt"
+              ><strong>Escreva seu prompt aqui:</strong></label
+            >
+            <textarea
+              id="prompt"
+              rows="5"
+              placeholder="Ex.: Atue como um tutor de programação. Explique como corrigir o erro abaixo em JavaScript para um estudante iniciante, em até 4 tópicos curtos, sem alterar o layout atual..."
+            ></textarea>
+
+            <div
+              class="checklist"
+              aria-label="Checklist rápido antes de avaliar"
+            >
+              <span>Checklist mental:</span>
+              <label
+                ><input type="checkbox" class="chk" /> Informei o
+                objetivo</label
+              >
+              <label
+                ><input type="checkbox" class="chk" /> Dei
+                contexto/público</label
+              >
+              <label
+                ><input type="checkbox" class="chk" /> Defini formato ou
+                limite</label
+              >
+            </div>
+
+            <button class="btn" id="enviar" type="button">
+              Avaliar meu prompt
+            </button>
+          </div>
+
+          <div id="resultado" class="resultado" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="curadoria">
+      <div class="w">
+        <h2>Glossário rápido &amp; curadoria</h2>
+        <p class="lead">
+          Conceitos fundamentais sem complicação e fontes em vídeo para
+          aprofundar sua prática.
+        </p>
+
+        <div class="curadoria-grid">
+          <div>
+            <h3>Conceitos-chave</h3>
+            <details>
+              <summary>Zero-shot vs. Few-shot</summary>
+              <p>
+                <strong>Zero-shot</strong> é pedir direto sem exemplos.
+                <strong>Few-shot</strong> é mostrar 1 ou mais exemplos prontos
+                do padrão esperado antes de pedir a tarefa.
+              </p>
+            </details>
+            <details>
+              <summary>Janela de contexto</summary>
+              <p>
+                É o "espaço de trabalho" que a IA consegue considerar na
+                conversa atual (prompt + histórico + arquivos enviados). Se
+                passa do limite ou fica poluído, a resposta perde foco.
+              </p>
+            </details>
+            <details>
+              <summary>Alucinação</summary>
+              <p>
+                Quando a IA gera uma informação que soa convincente, mas está
+                incorreta ou inventada. Pedir fontes, critérios verificáveis e
+                dizer <em>"se não souber, avise"</em> reduz o risco.
+              </p>
+            </details>
+            <details>
+              <summary>Iteração (refinamento)</summary>
+              <p>
+                Tratar a primeira resposta como rascunho e ajustar por etapas
+                (tamanho, tom, casos de borda) em vez de recomeçar do zero.
+              </p>
+            </details>
+          </div>
+
+          <div>
+            <h3>Canais &amp; formato de estudo no YouTube</h3>
+            <ul class="curadoria-lista">
+              <li>
+                <strong>Filipe Deschamps &amp; Rocketseat</strong>
+                <span
+                  >Ótimos para arquitetura, engenharia de software,
+                  produtividade dev e como encaixar IA no fluxo real de trabalho
+                  sem atalhos ruins.</span
+                >
+              </li>
+              <li>
+                <strong>Código Fonte TV</strong>
+                <span
+                  >Conteúdo acessível e direto sobre tecnologia, história da
+                  computação, boas práticas e tendências do mercado.</span
+                >
+              </li>
+              <li>
+                <strong>Fireship &amp; aulas técnicas de LLMs</strong>
+                <span
+                  >Excelentes para entender por cima como modelos, tokens,
+                  embeddings e ferramentas de código funcionam na prática.</span
+                >
+              </li>
+            </ul>
+            <p class="hint">
+              Dica para apresentação: priorize vídeos com demonstração prática
+              de código ou fluxo real em vez de listas genéricas de "prompts
+              mágicos".
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="w">
+        <h2>Faça o teste agora</h2>
+        <p>
+          Pegue um prompt que você já usou, aplique pelo menos 3 dessas dicas e
+          compare as respostas. Você vai sentir a diferença.
+        </p>
+        <a class="btn" href="#montador">Abrir montador</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="w autor">
+        <h2>Sobre o autor</h2>
+        <p class="lead">
+          Lucas, estudante de Análise e Desenvolvimento de Sistemas em Campina
+          Grande, Paraíba. Construindo projetos para entrar no mercado de
+          desenvolvimento.
+        </p>
+        <a
+          class="btn dark"
+          href="https://github.com/lucaspy2215"
+          target="_blank"
+          rel="noopener"
+          >GitHub</a
+        >
+        <a
+          class="btn"
+          href="https://www.linkedin.com/in/lucas-rocha-de-farias-88b837364"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn</a
+        >
+      </div>
+    </section>
+
+    <footer>Feito com orgulho paraibano · vermelho, branco e preto</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
