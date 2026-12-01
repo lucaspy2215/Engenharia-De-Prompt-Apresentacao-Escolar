@@ -1,4 +1,5 @@
-# Prompt bom, resposta boa 🔴⚪⚫
+# Prompt bom, resposta boa
+
 
 Landing page com **8 dicas para escrever melhores prompts** e a importância de passar boas informações para a IA. Tema da Paraíba (vermelho, branco e preto), com exemplos e ilustrações em SVG.
 
