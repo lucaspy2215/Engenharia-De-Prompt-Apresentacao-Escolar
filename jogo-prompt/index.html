@@ -1,0 +1,186 @@
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desafio do Prompt — Cultura, História e Orgulho da Paraíba</title>
+    <meta
+      name="description"
+      content="Escreva um prompt sobre a história, cultura, artistas, atletas, São João e projetos da Paraíba e receba uma nota de 0 a 10 com feedback."
+    />
+    <meta name="theme-color" content="#111111" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23c8102e'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'>P</text></svg>"
+    />
+    <link rel="stylesheet" href="style.css?v=11" />
+  </head>
+  <body>
+    <header class="hero">
+      <svg
+        class="bandeira"
+        viewBox="0 0 100 70"
+        role="img"
+        aria-label="Bandeira da Paraíba"
+      >
+        <rect width="100" height="70" fill="#c8102e" />
+        <rect width="33.3" height="70" fill="#111" />
+        <text
+          x="66.7"
+          y="39.7"
+          text-anchor="middle"
+          font-family="Arial,sans-serif"
+          font-weight="700"
+          font-size="13"
+          letter-spacing="1"
+          fill="#fff"
+        >
+          NEGO
+        </text>
+      </svg>
+      <div class="w">
+        <a class="voltar" href="../index.html"
+          >← Voltar para o Guia PromptPB (8 Dicas)</a
+        >
+        <span class="tag">DESAFIO · PARAÍBA</span>
+        <h1>Você sabe pedir à <span>IA</span> do jeito certo?</h1>
+        <p>
+          Escolha um tema sobre a Paraíba — história, personalidades, jogadores,
+          artistas, São João ou projetos que ganharam o mundo — escreva seu
+          prompt e receba uma nota de 0 a 10 com diagnóstico imediato.
+        </p>
+        <a class="btn" href="#jogo">Começar o desafio</a>
+        <ul class="stats">
+          <li><b>6</b> temas</li>
+          <li><b>9</b> critérios</li>
+          <li><b>0–10</b> de nota</li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="w" id="jogo">
+      <ol class="passos">
+        <li class="on">1 · Tema</li>
+        <li>2 · Prompt</li>
+        <li>3 · Resultado</li>
+      </ol>
+
+      <section>
+        <h2>Escolha um tema da Paraíba</h2>
+        <div id="temas" class="chips"></div>
+      </section>
+
+      <section id="desafio" hidden>
+        <h2>Escreva seu prompt</h2>
+        <p>Tema: <b id="tema-escolhido"></b></p>
+        <details>
+          <summary>Preciso de pistas do que incluir</summary>
+          <ul>
+            <li>
+              <strong>Assunto claro:</strong> cite a Paraíba (ou cidade/tema
+              específico) e o recorte escolhido.
+            </li>
+            <li>
+              <strong>Objetivo:</strong> comece com um verbo de ação (explique,
+              liste, resuma, compare, crie).
+            </li>
+            <li>
+              <strong>Papel:</strong> diga quem a IA deve assumir (historiador,
+              jornalista cultural, curador, analista esportivo).
+            </li>
+            <li>
+              <strong>Contexto:</strong> explique a situação (trabalho escolar,
+              apresentação, roteiro, pesquisa).
+            </li>
+            <li>
+              <strong>Público:</strong> informe quem vai ler (estudantes,
+              visitantes, jovens, banca avaliadora).
+            </li>
+            <li>
+              <strong>Formato e exemplo:</strong> peça linha do tempo, tabela,
+              tópicos ou texto curto e dê um modelo.
+            </li>
+            <li>
+              <strong>Limites e precisão:</strong> defina tamanho/tom e peça
+              fontes para evitar invenções.
+            </li>
+          </ul>
+        </details>
+        <label for="prompt" class="sr">Seu prompt</label>
+        <textarea
+          id="prompt"
+          rows="7"
+          placeholder="Digite seu prompt sobre a Paraíba aqui..."
+        ></textarea>
+        <div class="linha">
+          <button class="btn" id="enviar">Avaliar meu prompt</button>
+          <small id="contador">0 palavras</small>
+        </div>
+      </section>
+
+      <section id="resultado" aria-live="polite" hidden></section>
+
+      <section class="importancia">
+        <h2>Por que um bom prompt importa</h2>
+        <p>
+          A IA responde ao que você escreve. Quanto melhores as informações do
+          seu prompt, melhor o resultado.
+        </p>
+        <div class="cards">
+          <article>
+            <h3>Respostas mais precisas</h3>
+            <p>
+              Com objetivo, contexto e público claros, a IA erra menos o alvo.
+            </p>
+          </article>
+          <article>
+            <h3>Menos tempo perdido</h3>
+            <p>
+              Um prompt completo evita idas e vindas para corrigir respostas
+              genéricas.
+            </p>
+          </article>
+          <article>
+            <h3>Mais confiança</h3>
+            <p>
+              Pedir fontes e definir limites ajuda a conferir fatos históricos e
+              culturais da Paraíba.
+            </p>
+          </article>
+          <article>
+            <h3>Habilidade valiosa</h3>
+            <p>
+              Saber conversar com a IA é útil nos estudos, em apresentações e no
+              trabalho.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>
+        Desenvolvido por <b>Lucas Rocha</b><br />Estudante de Análise e
+        Desenvolvimento de Sistemas<br />Uninassau, Campina Grande-PB
+      </p>
+      <nav>
+        <a href="https://github.com/lucaspy2215" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+        <a
+          href="https://www.linkedin.com/in/lucas-rocha-de-farias-88b837364"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn</a
+        >
+      </nav>
+      <small
+        >O jogo avalia a qualidade do seu prompt, não a veracidade histórica da
+        IA. Sempre confira datas, nomes e fatos em fontes confiáveis.</small
+      >
+    </footer>
+    <script src="game.js?v=11"></script>
+  </body>
+</html>
+
